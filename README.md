@@ -1,132 +1,301 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# NestJS Book API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful API for managing a book catalog, built with NestJS, TypeScript, PostgreSQL, Prisma ORM, and Docker.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The project demonstrates backend development fundamentals, including CRUD operations, request validation, filtering, sorting, pagination, database integration, and API documentation with Swagger.
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Create, retrieve, update, and delete books.
+- Search books by title.
+- Filter books by author and genre.
+- Sort books by title, author, publication year, or creation date.
+- Paginate book results.
+- Validate incoming request data.
+- Handle HTTP errors, including 400 and 404 responses.
+- Automatically manage database timestamps.
+- Interactive API documentation with Swagger UI.
 
-## Project setup
+## Tech Stack
 
-```bash
-$ npm install
-```
+| Technology | Purpose |
+| --- | --- |
+| Node.js | JavaScript runtime |
+| NestJS | Backend framework |
+| TypeScript | Programming language |
+| PostgreSQL | Relational database |
+| Prisma ORM | Database access and migrations |
+| Docker | Containerization |
+| Docker Compose | Local development environment |
+| Swagger / OpenAPI | API documentation |
+| class-validator | Request validation |
+| class-transformer | Data transformation |
 
-## Compile and run the project
+## Requirements
 
-```bash
-# development
-$ npm run start
+Make sure you have installed:
 
-# watch mode
-$ npm run start:dev
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
 
-# production mode
-$ npm run start:prod
-```
+You do not need to install Node.js or PostgreSQL locally because both the API and database run in Docker containers.
 
-## Run tests
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/user59779/nestjs-book-api.git
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Navigate into the project directory:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+cd nestjs-book-api
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 2. Configure environment variables
 
-## Observability
+Create a `.env` file in the project root:
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+```env
+DATABASE_URL="postgresql://app:password@db:5432/books?schema=public"
+```
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+This connection string is configured for the PostgreSQL service running inside Docker Compose.
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+For local development, the credentials are intended only for the development environment.
 
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+### 3. Build and start the containers
 
 ```bash
-$ npx @nestjs/observe link
+docker compose up -d --build
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+This starts two services:
 
-Or do it by hand:
+- `api` — NestJS application.
+- `db` — PostgreSQL database.
+
+### 4. Apply database migrations
+
+Run:
 
 ```bash
-$ npm install @nestjs/observe
+docker compose exec api npx prisma migrate deploy
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+This applies the migrations included in the repository to the PostgreSQL database.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+### 5. Check running containers
 
-## Resources
+```bash
+docker compose ps
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+To view application logs:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+docker compose logs -f api
+```
 
-## Support
+## API Documentation
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+After starting the application, open Swagger UI:
 
-## Stay in touch
+**<http://localhost:3000/api/docs>**
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Swagger provides interactive documentation for all available endpoints and allows you to send HTTP requests directly from your browser.
+
+## API Endpoints
+
+Base URL:
+
+```text
+http://localhost:3000/api
+```
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/books` | Retrieve all books |
+| GET | `/books/:id` | Retrieve a book by ID |
+| POST | `/books` | Create a new book |
+| PATCH | `/books/:id` | Update an existing book |
+| DELETE | `/books/:id` | Delete a book |
+
+## Query Parameters
+
+The `GET /books` endpoint supports the following query parameters:
+
+| Parameter | Description | Example |
+| --- | --- | --- |
+| `search` | Search by book title | `search=Hobbit` |
+| `author` | Filter by author | `author=Tolkien` |
+| `genre` | Filter by genre | `genre=Fantasy` |
+| `sortBy` | Field used for sorting | `sortBy=title` |
+| `sortOrder` | Sorting direction | `sortOrder=asc` |
+| `page` | Page number | `page=1` |
+| `limit` | Number of books per page | `limit=10` |
+
+Supported sorting fields:
+
+- `title`
+- `author`
+- `publishedYear`
+- `createdAt`
+
+Supported sorting directions:
+
+- `asc`
+- `desc`
+
+The default pagination settings are `page=1` and `limit=10`. The maximum allowed page size is 100.
+
+### Example Requests
+
+Retrieve all books:
+
+```http
+GET /api/books
+```
+
+Search for books:
+
+```http
+GET /api/books?search=Hobbit
+```
+
+Filter by author and genre:
+
+```http
+GET /api/books?author=Tolkien&genre=Fantasy
+```
+
+Sort books by title:
+
+```http
+GET /api/books?sortBy=title&sortOrder=asc
+```
+
+Retrieve the second page:
+
+```http
+GET /api/books?page=2&limit=10
+```
+
+Combine filtering, sorting, and pagination:
+
+```http
+GET /api/books?genre=Fantasy&sortBy=title&sortOrder=asc&page=1&limit=5
+```
+
+## Example Request Body
+
+Create a book:
+
+```json
+{
+  "title": "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "genre": "Fantasy",
+  "description": "A fantasy adventure novel.",
+  "publishedYear": 1937
+}
+```
+
+Update a book:
+
+```json
+{
+  "title": "The Lord of the Rings"
+}
+```
+
+## Example Response
+
+The `GET /api/books` endpoint returns a paginated response:
+
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "genre": "Fantasy",
+      "description": "A fantasy adventure novel.",
+      "publishedYear": 1937,
+      "createdAt": "2026-12-16T10:00:00.000Z",
+      "updatedAt": "2026-12-16T10:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "total": 1,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1
+  }
+}
+```
+
+## Stopping the Application
+
+Stop the containers:
+
+```bash
+docker compose stop
+```
+
+Start them again:
+
+```bash
+docker compose up -d
+```
+
+To stop and remove the containers and network:
+
+```bash
+docker compose down
+```
+
+The PostgreSQL data is stored in a Docker volume and is preserved when using the commands above.
+
+**Do not use `docker compose down -v` if you want to keep your database data.**
+
+## Project Structure
+
+```text
+nestjs-book-api/
+├── prisma/
+│   ├── migrations/
+│   └── schema.prisma
+├── src/
+│   ├── books/
+│   │   ├── dto/
+│   │   │   ├── create-book.dto.ts
+│   │   │   ├── update-book.dto.ts
+│   │   │   ├── book-query.dto.ts
+│   │   │   ├── book-response.dto.ts
+│   │   │   ├── pagination-meta.dto.ts
+│   │   │   └── paginated-books-response.dto.ts
+│   │   ├── books.controller.ts
+│   │   ├── books.service.ts
+│   │   └── books.module.ts
+│   ├── prisma/
+│   │   ├── prisma.module.ts
+│   │   └── prisma.service.ts
+│   ├── app.module.ts
+│   └── main.ts
+├── .dockerignore
+├── .env
+├── .gitignore
+├── Dockerfile
+├── compose.yaml
+├── package.json
+├── prisma.config.ts
+└── README.md
+```
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project was created for educational purposes and as part of a developer portfolio.
